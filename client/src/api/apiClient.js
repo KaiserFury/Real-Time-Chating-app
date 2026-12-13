@@ -1,5 +1,3 @@
-const backendUrl = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "");
-
 export default async function apiClient(endpoint, options = {}) {
   const requestEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
   const headers = new Headers(options.headers);

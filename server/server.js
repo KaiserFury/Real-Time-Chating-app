@@ -35,7 +35,7 @@ app.use(cookieParser());
 
 // Health check moved off "/" so it doesn't shadow the frontend.
 app.get("/api/health", (req, res) => {
-  res.json({ message: "Chat server is running." });
+  res.json({ message: "BoltChat server is running." });
 });
 
 app.use("/api/auth", registerRoute);

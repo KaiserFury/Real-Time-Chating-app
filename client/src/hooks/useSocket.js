@@ -1,17 +1,13 @@
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import { AuthContext } from "../context/AuthContext.js";
 
 export function useSocket() {
   const { user } = useContext(AuthContext);
-  const socketRef = useRef(null);
+  const [connection, setConnection] = useState(null);
 
   useEffect(() => {
-    if (!user) {
-      socketRef.current?.disconnect();
-      socketRef.current = null;
-      return;
-    }
+    if (!user) return;
 
     // Calling io() with no URL connects to the page's own origin —
     // correct in production (Express serves both API and frontend on
@@ -24,13 +20,14 @@ export function useSocket() {
       console.error("Socket connection rejected:", err.message);
     });
 
-    socketRef.current = socket;
+    const connected = () => setConnection({ user, socket });
+    socket.on("connect", connected);
 
     return () => {
+      socket.off("connect", connected);
       socket.disconnect();
-      socketRef.current = null;
     };
   }, [user]);
 
-  return socketRef.current;
+  return connection?.user === user ? connection.socket : null;
 }

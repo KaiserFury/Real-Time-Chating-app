@@ -11,8 +11,13 @@ export default function NavRail({ activeSection, onSelectSection, onLogout }) {
 
   return (
     <nav className="flex w-16 shrink-0 flex-col items-center gap-1 bg-slate-900 py-4 md:w-20">
-      <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-slate-900 md:h-10 md:w-10">
-        C
+      <div
+        title="BoltChat"
+        className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-slate-950 shadow-sm shadow-amber-400/25 md:h-10 md:w-10"
+      >
+        <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
+          <path d="M13 2L3 14h8l-1 8 11-13h-8l1-7z" />
+        </svg>
       </div>
 
       {NAV_ITEMS.map(({ key, label, Icon }) => {

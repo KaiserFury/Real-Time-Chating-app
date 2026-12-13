@@ -25,3 +25,12 @@ AGENTS.md
 CODEX_CONTEXT.md
 README.md
 notes.md
+
+# Local animation sources, videos and review pages
+/media/paper-crumple/
+/media/treasure-map/
+/client/public/treasure-map/
+
+# Retired cloud background
+/client/src/components/CloudBackground.jsx
+/client/src/components/CloudBackground.css

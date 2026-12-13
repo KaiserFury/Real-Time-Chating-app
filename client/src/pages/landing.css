@@ -1,0 +1,288 @@
+@font-face {
+  font-family: Caveat;
+  src: url("../assets/map-fonts/caveat.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Young Serif";
+  src: url("../assets/map-fonts/young-serif.woff2") format("woff2");
+  font-display: swap;
+}
+.voyage {
+  height: 680svh;
+  color: #302719;
+  font: 17px/1.5 Georgia, serif;
+}
+.voyage-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+}
+.voyage canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.voyage header, .voyage nav, .voyage-brand, .voyage-actions, .voyage-hint {
+  display: flex;
+  align-items: center;
+}
+.voyage header {
+  position: absolute;
+  inset: 3.8% 5% auto;
+  justify-content: space-between;
+  z-index: 2;
+}
+.voyage-brand {
+  gap: .32em;
+  font: clamp(21px,2.1vw,36px)/1 "Young Serif",Georgia,serif;
+  letter-spacing: -.05em;
+}
+.voyage-brand svg { width: 1.38em }
+.voyage nav { gap: clamp(10px,2.2vw,40px); font: 600 clamp(15px,1.24vw,21px) Georgia,serif }
+.voyage nav a { display: grid; place-items: center; min-height: 44px; padding: 0 .35em }
+.voyage nav a:last-child { border-radius: 50px; background: #303729; color: #fff4d7; padding: .72em 1.42em }
+.voyage nav a:hover, .voyage-actions a:hover { text-decoration: underline; text-underline-offset: .2em }
+.voyage :focus-visible { outline: 3px solid #884023; outline-offset: 4px }
+.voyage-copy {
+  position: absolute;
+  top: 16%;
+  left: 4%;
+  width: 92%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.voyage .stop-0 { opacity: 1 }
+.voyage h1, .voyage h2 {
+  margin: 0;
+  font: 400 clamp(40px,min(7.1vw,11.7svh),140px)/1.09 "Young Serif",Georgia,serif;
+  letter-spacing: -.055em;
+}
+.voyage em, .voyage-actions a, .voyage-hint {
+  font: 700 1.34em/.78 Caveat,cursive;
+  color: #953b24;
+  letter-spacing: -.045em;
+}
+.voyage em { display: inline-block; transform: rotate(-4deg) }
+.voyage h1 em:first-child { margin-right: .13em }
+.voyage h2 { font-size: clamp(30px,min(5.25vw,8svh),100px) }
+.voyage p {
+  font-size: clamp(17px,min(1.58vw,2.7svh),29px);
+  line-height: 1.4;
+  max-width: 32em;
+  text-wrap: balance;
+  margin: 1.3em auto 0;
+}
+.voyage .stop-0 p { max-width: 26em; margin-top: .95em }
+.voyage .stop-4 { top: 27%; }
+.voyage .voyage-soon { max-width: 30em; font-size: clamp(15px,1.23vw,21px); margin-top: 2em }
+.voyage-hint {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  color: #48331e;
+  gap: 10px;
+  font-size: clamp(23px,2vw,34px);
+  letter-spacing: -.025em;
+  cursor: pointer;
+}
+.voyage-actions {
+  position: absolute;
+  width: 100%;
+  top: 74%;
+  justify-content: center;
+  gap: 2.5vw;
+  opacity: 0;
+}
+.voyage-actions a {
+  display: grid;
+  place-items: center;
+  width: 13.5vw;
+  height: max(44px,6.87vw);
+  font-size: clamp(26px,3.25vw,66px);
+  transform: rotate(-1.7deg);
+}
+.voyage-actions a:last-child { transform: rotate(1.7deg); color: #34291f }
+@media (max-width: 759px) {
+  .voyage-actions { gap: min(18.6px,4.56vw) }
+  .voyage-actions a { width: min(155px,38vw); height: clamp(44px,19.33vw,79px); font-size: clamp(25px,8.5vw,39px) }
+  .voyage nav a:last-child { padding-inline: 1em }
+}
+@media (max-aspect-ratio: 96/100) {
+  .voyage-copy { top: 18% }
+  .voyage h1 { font-size: 10.35vw }
+  .voyage h2 { font-size: 7.35vw }
+  .voyage p { max-width: 24em; width: 94%; font-size: clamp(16px,4.7vw,23px) }
+  .voyage .stop-4 { top: 24% }
+  .voyage .voyage-soon { font-size: clamp(15px,4vw,20px); max-width: 23em }
+  .voyage-hint { bottom: 6% }
+}
+@media (max-width: 355px) {
+  .voyage header { inset-inline: 4% }
+  .voyage nav { gap: 4px }
+  .voyage-brand { font-size: 19px }
+  .voyage-copy { top: 16% }
+  .voyage h1 { font-size: 10vw }
+  .voyage .stop-4 { top: 21% }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .voyage header { top: 2% }
+  .voyage-copy { top: 16% }
+  .voyage h1 { font-size: 9svh }
+  .voyage h2 { font-size: 7svh }
+  .voyage p, .voyage .voyage-soon { font-size: 14px; margin-top: 2svh; max-width: 33em }
+  .voyage-hint { font-size: 19px; gap: 2px; bottom: 2% }
+  .voyage-hint svg { height: 18px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voyage { height: 100svh }
+  .voyage-hint { display: none }
+}
+
+.guest-map {
+  isolation: isolate;
+  min-height: 100svh;
+  color: #342b20;
+  font: 17px/1.45 Georgia, "Times New Roman", serif;
+}
+.map-paper {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  background: #efdfba;
+}
+.auth-scene {
+  min-height: 100svh;
+  overflow-x: clip;
+  padding: 24px 5vw 36px;
+  display: flex;
+  flex-direction: column;
+}
+.auth-scene > .voyage-brand {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin-bottom: 22px;
+}
+.auth-scene > .voyage-brand::before {
+  content: "";
+  width: 1.55em;
+  height: 1.55em;
+  background: var(--compass) center / contain no-repeat;
+}
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(32px, 7vw, 110px);
+  width: min(100%, 1060px);
+  margin: auto;
+  align-items: center;
+}
+.auth-sheet, .auth-note {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.auth-sheet::before, .auth-note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4.12% -5.72%;
+  background: var(--ruled) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.auth-sheet { padding: 35px clamp(30px, 4.3vw, 59px) 40px }
+.auth-sheet h1 {
+  font: 700 clamp(35px, 3.55vw, 52px)/1.03 Caveat, cursive;
+  letter-spacing: -.035em;
+  margin: 0 0 24px;
+  color: #8a351e;
+  text-wrap: balance;
+}
+.auth-sheet form { display: grid; gap: 14px }
+.auth-sheet form > div { min-width: 0 }
+.auth-sheet label {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+.auth-sheet input:not([type=file]), .auth-sheet label[for=dropzone-file] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  font: 17px/1.35 Georgia, serif;
+  background: #fffae4c9;
+  border: 1px solid #887357;
+  border-radius: 4px;
+  padding: 10px 13px;
+  color: #302719;
+}
+.auth-sheet input::placeholder { color: #71634e }
+.auth-sheet label[for=dropzone-file] { cursor: pointer; border-style: dashed; padding: 0; margin: 0 }
+.auth-sheet label[for=dropzone-file] svg { height: 21px; margin: 0 0 3px }
+.auth-sheet label[for=dropzone-file] p { font-size: 14px }
+.auth-sheet [role=alert] { color: #8b2615; font-weight: bold; font-size: 16px }
+.auth-layout button, .paper-skip { min-height: 44px; cursor: pointer; font-weight: bold }
+.auth-sheet button, .paper-skip {
+  background: #303729;
+  color: #fff4d7;
+  padding: 11px 24px;
+  border-radius: 28px;
+}
+.auth-sheet button { margin-top: 7px }
+.auth-sheet button:hover, .paper-skip:hover { background: #484f39 }
+.auth-sheet button:disabled { opacity: .6; cursor: wait }
+.auth-note {
+  padding: clamp(30px, 3.6vw, 55px) 10% 32px;
+  text-align: center;
+  text-wrap: balance;
+  transform: rotate(2deg);
+}
+.auth-note::before { inset: -18.54% -11.57%; background-image: var(--note) }
+.auth-note::after {
+  content: "";
+  display: block;
+  background: var(--island) center / contain no-repeat;
+  height: clamp(76px, 8.5vw, 121px);
+  margin: 8px auto 0;
+}
+.auth-note p:first-child { font: clamp(18px,1.8vw,26px)/1.25 "Young Serif", Georgia, serif; margin-bottom: 12px }
+.auth-note button { color: #88321d; text-underline-offset: 4px; text-decoration: underline }
+.auth-note button:hover { color: #562310 }
+.guest-map :is(a,button,input):focus-visible, .auth-sheet label:focus-within {
+  outline: 3px solid #813517;
+  outline-offset: 3px;
+}
+.crossing { height: 100dvh; overflow: hidden }
+.crossing .voyage, .paper-flight { position: fixed; inset: 0; height: 100dvh; width: 100%; pointer-events: none }
+.crossing .voyage { opacity: var(--out,1); z-index: 2 }
+.paper-flight { z-index: 3 }
+.paper-skip { position: fixed; z-index: 4; right: 5vw; top: 22px }
+.crossing .auth-scene > a, .crossing .auth-sheet { opacity: var(--form,0) }
+.crossing .auth-sheet {
+  transform-origin: left center;
+  transform: scaleX(calc(.18 + .82 * var(--fold,0))) skewY(calc(4deg - 4deg * var(--fold,0)));
+  clip-path: inset(-5% calc(90% - 96% * var(--fold,0)) -6% -6%);
+}
+.crossing .auth-sheet h1 { clip-path: inset(-10% calc(100% - 102% * var(--write,0)) -20% -2%) }
+.crossing .auth-note { opacity: var(--unfold,0) }
+@media (max-width: 759px) {
+  .auth-scene { padding: 16px 5vw 32px }
+  .auth-layout { grid-template-columns: minmax(0,1fr); gap: 28px }
+  .auth-sheet { padding: 28px 8% 32px }
+  .auth-sheet h1 { font-size: clamp(32px,8.8vw,44px); margin-bottom: 17px }
+  .auth-note { padding: 22px 9%; transform: none; font-size: 16px }
+  .auth-note::after { display: none }
+  .auth-note p:first-child { margin-bottom: 4px }
+}

@@ -6,7 +6,7 @@ import { RegisterForm } from "./pages/Register.jsx";
 import { LoginForm } from "./pages/Login.jsx";
 import Chat from "./pages/Chat.jsx";
 import Profile from "./pages/Profile.jsx";
-import CloudBackground from "./components/CloudBackground.jsx";
+import Landing from "./pages/Landing.jsx";
 import ThunderLoading from "./components/ThunderLoading.jsx";
 
 function App() {
@@ -19,8 +19,10 @@ function App() {
   if (!user) {
     return (
       <Routes>
-        <Route path="/login" element={<LoginForm/>} />
-        <Route path="/register" element={<RegisterForm />} />
+        <Route path="/" element={<Landing />}>
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="/register" element={<RegisterForm />} />
+        </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );

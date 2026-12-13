@@ -8,7 +8,7 @@ export default function ThunderLoading() {
         width="300"
         height="210"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="Two thunderclouds colliding with lightning"
+        aria-label="BoltChat loading screen"
       >
         <defs>
           <radialGradient id="cloudGrad" cx="45%" cy="35%" r="65%">
@@ -216,7 +216,7 @@ export default function ThunderLoading() {
       </svg>
 
       <div className="loading">
-        Loading...
+        BoltChat
       </div>
     </div>
   );
